@@ -44,33 +44,50 @@ document.querySelectorAll('.lang-switch__btn').forEach((btn) => {
 applyStaticI18n();
 
 // ── Film Grain ──────────────────────────────────────
+// El grano es puramente decorativo: si algo falla acá NUNCA debe cortar la
+// ejecución del resto del script (menú, carrusel, galerías, idioma).
 (function () {
   const canvas = document.getElementById('grain');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let w, h;
+  if (!ctx) return;
+  let w = 0, h = 0;
+
+  // El mínimo de 1px evita que el canvas quede en 0 cuando la página carga
+  // sin tamaño todavía (pestaña en segundo plano, webview de Instagram, etc.):
+  // con 0, createImageData lanza IndexSizeError y tumba todo el script.
+  function targetW() { return Math.max(1, Math.floor(window.innerWidth  * 1.5)); }
+  function targetH() { return Math.max(1, Math.floor(window.innerHeight * 1.5)); }
 
   function resize() {
-    w = canvas.width  = window.innerWidth  * 1.5;
-    h = canvas.height = window.innerHeight * 1.5;
+    w = canvas.width  = targetW();
+    h = canvas.height = targetH();
   }
 
   function render() {
-    const img  = ctx.createImageData(w, h);
-    const data = img.data;
-    for (let i = 0; i < data.length; i += 4) {
-      const v = (Math.random() * 255) | 0;
-      data[i] = data[i+1] = data[i+2] = v;
-      data[i+3] = 255;
+    try {
+      // Si la ventana recién ahora tomó su tamaño real, reajustar el canvas
+      if (w !== targetW() || h !== targetH()) resize();
+
+      const img  = ctx.createImageData(w, h);
+      const data = img.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const v = (Math.random() * 255) | 0;
+        data[i] = data[i+1] = data[i+2] = v;
+        data[i+3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      canvas.style.transform =
+        `translate(${Math.random()*4-2}px, ${Math.random()*4-2}px)`;
+      requestAnimationFrame(render);
+    } catch (e) {
+      // Ante cualquier problema se apaga el grano y el sitio sigue funcionando
+      canvas.style.display = 'none';
     }
-    ctx.putImageData(img, 0, 0);
-    canvas.style.transform =
-      `translate(${Math.random()*4-2}px, ${Math.random()*4-2}px)`;
-    requestAnimationFrame(render);
   }
 
   window.addEventListener('resize', resize);
-  resize();
-  render();
+  try { resize(); render(); } catch (e) { canvas.style.display = 'none'; }
 })();
 
 // ── Hero: Logo Zoom → Showreel → Logo ────────────────
@@ -374,9 +391,9 @@ document.querySelectorAll('.portfolio-item, .video-solo').forEach(item => {
 // ── Videography: carrusel de avances (desde data/videos.js) ──
 const VIDEO_CAT_KEYS = { Videoclip: 'video_cat_musicvideo' };
 
-// Observer del carrusel: se guarda afuera para poder desconectarlo si el
-// carrusel se reconstruye (p.ej. al cambiar de idioma) y no acumularlos.
-let vcarouselIO = null;
+// Listener de visibilidad del carrusel: se guarda afuera para poder quitarlo
+// si el carrusel se reconstruye (p.ej. al cambiar de idioma) y no acumularlos.
+let vcarouselOnScroll = null;
 
 function buildVideoCarousel() {
   const track = document.getElementById('vcarouselTrack');
@@ -461,19 +478,33 @@ function buildVideoCarousel() {
 
   update();
 
-  if (vcarouselIO) vcarouselIO.disconnect();
-  const carousel = document.getElementById('vcarousel');
-  if (carousel && 'IntersectionObserver' in window) {
-    vcarouselIO = new IntersectionObserver(function (entries) {
-      isVisible = entries[0].isIntersecting;
-      syncPlayback();
-    }, { threshold: 0.25 });
-    vcarouselIO.observe(carousel);
-  } else {
-    // Sin IntersectionObserver: comportamiento anterior (reproducir siempre)
-    isVisible = true;
-    syncPlayback();
+  // ¿El carrusel está entrando en la ventana ahora mismo?
+  function checkVisibility() {
+    const el = document.getElementById('vcarousel');
+    if (!el) return;
+    const r  = el.getBoundingClientRect();
+    const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    const nowVisible = vh > 0 && r.top < vh && r.bottom > 0;
+    if (nowVisible !== isVisible) { isVisible = nowVisible; syncPlayback(); }
   }
+
+  // Se reevalúa al scrollear (limitado a un chequeo por frame), al
+  // redimensionar y al volver a la pestaña. Se quita el listener anterior
+  // para no acumularlos si el carrusel se reconstruye (cambio de idioma).
+  if (vcarouselOnScroll) {
+    window.removeEventListener('scroll', vcarouselOnScroll);
+    window.removeEventListener('resize', vcarouselOnScroll);
+    document.removeEventListener('visibilitychange', vcarouselOnScroll);
+  }
+  // Chequeo directo (leer un solo getBoundingClientRect por evento es barato).
+  // No se usa requestAnimationFrame acá porque no se ejecuta cuando la página
+  // no se está renderizando, y el estado quedaría desactualizado.
+  vcarouselOnScroll = checkVisibility;
+  window.addEventListener('scroll', vcarouselOnScroll, { passive: true });
+  window.addEventListener('resize', vcarouselOnScroll);
+  document.addEventListener('visibilitychange', vcarouselOnScroll);
+
+  checkVisibility();
 }
 
 window.rebuildVideoCarousel = buildVideoCarousel;
