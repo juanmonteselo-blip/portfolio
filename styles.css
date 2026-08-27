@@ -698,6 +698,16 @@ a { color: inherit; text-decoration: none; }
   object-fit: cover;
 }
 
+/* En pantallas verticales (celulares), meter un video 16:9 con "cover"
+   recortaba hasta el 74% del ancho del cuadro y cortaba los titulos.
+   Ahi se muestra el cuadro COMPLETO con bandas negras (letterbox), como
+   en cine. En horizontal y en desktop se mantiene "cover", donde el
+   recorte es minimo o nulo. */
+@media (orientation: portrait) {
+  .hero-video      { object-fit: contain; }
+  .hero-video-wrap { background: #000; }
+}
+
 .hero-video-placeholder {
   position: absolute;
   inset: 0;
@@ -718,6 +728,14 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   inset: 0;
   background: rgba(0,0,0,0.35);
+  transition: background 0.8s ease;
+}
+
+/* Mientras corre el showreel el logo ya salio de escena con el zoom, asi que
+   esta capa solo estaba apagando la imagen un 35%. Se desvanece para que el
+   material se vea tal cual fue exportado. */
+.hero.showreel-playing .hero-video-wrap::after {
+  background: rgba(0,0,0,0);
 }
 
 /* Logo wrapper: máscara que hace el zoom (sobre el video) */
