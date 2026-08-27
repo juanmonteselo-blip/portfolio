@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan Pablo Montes — Realizador Audiovisual y Fotógrafo</title>
+  <meta name="description" content="Juan Pablo Montes. Realizador audiovisual y fotógrafo de San Juan, Argentina." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- GRAIN -->
+  <canvas class="grain" id="grain"></canvas>
+
+  <!-- NAV: solo menú top-right -->
+  <header class="site-header" id="siteHeader">
+    <a href="#" class="header-logo" id="headerLogo">
+      <span class="logo-zonda">Juan Pablo Montes</span>
+      <span class="logo-media" data-i18n="role_subtitle">Realizador Audiovisual / Fotógrafo</span>
+    </a>
+    <div class="header-right">
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-switch__btn" data-lang="es" aria-label="Español">ES</button>
+        <span class="lang-switch__sep">/</span>
+        <button class="lang-switch__btn" data-lang="en" aria-label="English">EN</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" data-i18n-aria="menu_aria" aria-label="Menú">
+        <span class="menu-btn__line"></span>
+        <span class="menu-btn__line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- OVERLAY MENÚ -->
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-overlay__inner">
+
+      <nav class="overlay-nav">
+        <a href="#" class="overlay-nav__link" data-section="sobre-mi" data-i18n="nav_sobre_mi">Sobre mí</a>
+        <a href="#" class="overlay-nav__link" data-section="servicios" data-i18n="nav_servicios">Servicios</a>
+        <a href="#" class="overlay-nav__link" data-section="contacto" data-i18n="nav_contacto">Contacto</a>
+      </nav>
+
+      <!-- SOBRE MÍ -->
+      <section class="overlay-section" id="overlay-sobre-mi">
+        <div class="overlay-section__label" data-i18n="nav_sobre_mi">Sobre mí</div>
+        <div class="overlay-section__body">
+          <p data-i18n="sobre_mi_p1">Formado en la escuela de Cine y Televisión La Metro (Córdoba), desarrollé mi carrera como filmmaker y fotógrafo en Australia, y hoy tengo base en San Juan, Argentina.</p>
+          <p data-i18n="sobre_mi_p2">A lo largo de mi trayectoria pasé por distintos roles —dirección, asistencia de dirección, cámara y postproducción— lo que me da una mirada integral de cada proyecto, desde la idea hasta el resultado final.</p>
+          <p data-i18n="sobre_mi_p3">Creo piezas visuales con identidad, sensibilidad y propósito. Trabajo junto a mis clientes durante todo el proceso creativo, transformando ideas en historias que conectan, con una mirada cinematográfica.</p>
+        </div>
+
+        <!-- Foto a la izquierda + texto a la derecha -->
+        <div class="founder">
+          <div class="founder__photo">
+            <img src="web/juan.jpg" alt="Juan Pablo Montes — Realizador Audiovisual y Fotógrafo" />
+          </div>
+          <div class="founder__text">
+            <h3 class="founder__title">Juan Pablo Montes</h3>
+            <p class="founder__role" data-i18n="founder_role">Filmmaker · Fotógrafo · Cinematógrafo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICIOS -->
+      <section class="overlay-section" id="overlay-servicios">
+        <div class="overlay-section__label" data-i18n="nav_servicios">Servicios</div>
+        <div class="overlay-servicios">
+          <div class="overlay-servicio">
+            <span class="overlay-servicio__num">01</span>
+            <div>
+              <h3 data-i18n="servicio1_title">Videoclips &amp; Video Artístico</h3>
+              <p data-i18n="servicio1_desc">Traduzco música en imágenes. Dirección de arte, narrativa visual y postproducción al servicio del artista.</p>
+            </div>
+          </div>
+          <div class="overlay-servicio">
+            <span class="overlay-servicio__num">02</span>
+            <div>
+              <h3 data-i18n="servicio2_title">Producción Cinematográfica</h3>
+              <p data-i18n="servicio2_desc">Cortometrajes y proyectos de ficción con mirada de autor. Desde el guión hasta la sala de montaje.</p>
+            </div>
+          </div>
+          <div class="overlay-servicio">
+            <span class="overlay-servicio__num">03</span>
+            <div>
+              <h3 data-i18n="servicio3_title">Real Estate Visual</h3>
+              <p data-i18n="servicio3_desc">Fotografía y video para propiedades residenciales y comerciales. Composición arquitectónica con luz natural.</p>
+            </div>
+          </div>
+          <div class="overlay-servicio">
+            <span class="overlay-servicio__num">04</span>
+            <div>
+              <h3 data-i18n="servicio4_title">Contenido Audiovisual</h3>
+              <p data-i18n="servicio4_desc">Producción de contenido para marcas, redes sociales y plataformas digitales.</p>
+            </div>
+          </div>
+          <div class="overlay-servicio overlay-servicio--full">
+            <span class="overlay-servicio__num">05</span>
+            <div>
+              <h3 data-i18n="servicio5_title">Video Aéreo con Drone</h3>
+              <p data-i18n="servicio5_desc">Tomas aéreas con equipo profesional de drone. Perspectivas imposibles para producciones, eventos y real estate.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section class="overlay-section" id="overlay-contacto">
+        <div class="overlay-section__label" data-i18n="nav_contacto">Contacto</div>
+        <div class="overlay-contacto">
+          <div class="overlay-contacto__info">
+            <div class="overlay-contacto__item">
+              <span class="overlay-contacto__key" data-i18n="contacto_email_label">Email</span>
+              <a href="mailto:juanmontes.elo@gmail.com">juanmontes.elo@gmail.com</a>
+            </div>
+            <div class="overlay-contacto__item">
+              <span class="overlay-contacto__key" data-i18n="contacto_whatsapp_label">WhatsApp</span>
+              <a href="https://wa.me/5492645144798" target="_blank" rel="noopener">2645144798</a>
+            </div>
+            <div class="overlay-contacto__item">
+              <span class="overlay-contacto__key" data-i18n="contacto_ubicacion_label">Ubicación</span>
+              <span>San Juan, Argentina</span>
+            </div>
+          </div>
+          <form class="overlay-form" id="contactForm" novalidate>
+            <div class="overlay-form__group">
+              <label for="nombre" data-i18n="form_nombre_label">Nombre</label>
+              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" data-i18n-placeholder="form_nombre_placeholder" required />
+            </div>
+            <div class="overlay-form__group">
+              <label for="email" data-i18n="form_email_label">Email</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" data-i18n-placeholder="form_email_placeholder" required />
+            </div>
+            <div class="overlay-form__group">
+              <label for="servicio" data-i18n="form_servicio_label">Servicio</label>
+              <select id="servicio" name="servicio">
+                <option value="" data-i18n="form_servicio_opt0">Seleccioná un servicio</option>
+                <option value="videoclip" data-i18n="form_servicio_opt1">Videoclip / Video Artístico</option>
+                <option value="cine" data-i18n="form_servicio_opt2">Producción Cinematográfica</option>
+                <option value="realestate" data-i18n="form_servicio_opt3">Real Estate Visual</option>
+                <option value="contenido" data-i18n="form_servicio_opt4">Contenido Audiovisual</option>
+                <option value="drone" data-i18n="form_servicio_opt5">Video Aéreo con Drone</option>
+              </select>
+            </div>
+            <div class="overlay-form__group">
+              <label for="mensaje" data-i18n="form_mensaje_label">Mensaje</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Contanos sobre tu proyecto..." data-i18n-placeholder="form_mensaje_placeholder"></textarea>
+            </div>
+            <button type="submit" class="overlay-form__btn">
+              <span class="btn-text" data-i18n="form_btn_send">Enviar</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <div class="overlay-footer">
+        <span>© 2026 Juan Pablo Montes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO: solo logo + zoom + showreel -->
+  <section class="hero" id="hero">
+    <!-- Video showreel: aparece desde dentro del logo -->
+    <div class="hero-video-wrap" id="heroVideoWrap">
+      <!--
+        INSERTÁ TU SHOWREEL AQUÍ.
+        Reemplazá "tu-showreel.mp4" con la ruta a tu archivo de video.
+        También podés usar un embed de Vimeo/YouTube si preferís.
+      -->
+      <video
+        class="hero-video"
+        id="heroVideo"
+        src="Showreel.mp4"
+        playsinline
+        preload="metadata"
+      ></video>
+      <!-- Fallback: placeholder mientras no haya video -->
+      <div class="hero-video-placeholder" id="heroPlaceholder">
+        <span>SHOWREEL</span>
+      </div>
+    </div>
+
+    <!-- Logo que hace zoom -->
+    <div class="hero-logo-wrap" id="heroLogoWrap">
+      <div class="hero-logo" id="heroLogo">
+        <h1 class="hero-zonda">Juan Pablo Montes</h1>
+        <p class="hero-media" data-i18n="role_subtitle">Realizador Audiovisual / Fotógrafo</p>
+      </div>
+    </div>
+
+    <!-- Indicador estilo VHS (visible solo mientras corre el showreel) -->
+    <div class="vhs-osd" aria-hidden="true">
+      <span class="vhs-osd__icon">&#9654;</span>
+      <span class="vhs-osd__label">PLAY</span>
+    </div>
+    <!-- Aviso central que aparece al pasar el cursor: click para salir -->
+    <div class="vhs-skip" aria-hidden="true">
+      <span class="vhs-skip__icon">&#10073;&#10073;</span>
+      <span class="vhs-skip__text">PAUSE</span>
+      <span class="vhs-skip__sub" data-i18n="vhs_click_exit">Click para salir</span>
+    </div>
+  </section>
+
+  <!-- Separador negro entre showreel y videos -->
+  <div class="spacer" aria-hidden="true"></div>
+
+  <!-- PORTFOLIO: directo, sin título -->
+  <main class="portfolio" id="portfolio">
+    <div class="portfolio-intro">
+      <h2 class="fotos-title" data-i18n="videography_title">Videografía</h2>
+    </div>
+    <!-- VIDEOGRAPHY: carrusel de avances (se llena desde data/videos.js) -->
+    <div class="vcarousel" id="vcarousel">
+      <button class="vcarousel__arrow vcarousel__arrow--prev" id="vcPrev" data-i18n-aria="vcarousel_prev_aria" aria-label="Anterior">&#8249;</button>
+      <div class="vcarousel__viewport">
+        <div class="vcarousel__track" id="vcarouselTrack"></div>
+      </div>
+      <button class="vcarousel__arrow vcarousel__arrow--next" id="vcNext" data-i18n-aria="vcarousel_next_aria" aria-label="Siguiente">&#8250;</button>
+      <div class="vcarousel__dots" id="vcarouselDots"></div>
+    </div>
+
+    <!-- Carruseles por categoría (se generan desde data/video-categorias.js) -->
+    <section class="vcats" id="videoCats"></section>
+  </main>
+
+  <!-- Separador negro entre videos y fotos -->
+  <div class="spacer" aria-hidden="true"></div>
+
+  <!-- SECCIÓN FOTOS -->
+  <section class="fotos" id="fotos">
+
+    <!-- Intro: título + foto "my work" que lleva a las categorías -->
+    <div class="fotos-intro">
+      <h2 class="fotos-title" data-i18n="photography_title">Fotografía</h2>
+      <!--
+        Reemplazá el style del .fotos-cover__bg por tu imagen de portada, ej:
+        <div class="fotos-cover__bg" style="background-image:url('fotos/portada.jpg')"></div>
+      -->
+      <a class="fotos-cover" href="#foto-cats">
+        <img class="fotos-cover__img" src="Portada.jpg" alt="Mi trabajo — Juan Pablo Montes" />
+        <span class="fotos-cover__label" data-i18n="my_work_label">mi trabajo</span>
+      </a>
+    </div>
+
+    <!-- Categorías: 4 paneles full-screen, uno por categoría -->
+    <!--
+      Para cada panel: reemplazá el style del .foto-bg por tu imagen, ej:
+      <div class="foto-bg" style="background-image:url('fotos/performers.jpg')"></div>
+      y poné el href hacia la galería/proyecto correspondiente.
+    -->
+    <div class="foto-cats" id="foto-cats">
+      <a class="foto foto--contain" href="#" data-gallery="performers">
+        <img class="foto-img" src="web/performers/Debris-6.jpg" alt="Artistas — Juan Pablo Montes" />
+        <h3 class="foto-title" data-i18n="cat_performers">Artistas</h3>
+      </a>
+      <a class="foto foto--contain" href="#" data-gallery="concerts">
+        <img class="foto-img" src="web/concerts/SRJUAN-26.jpg" alt="Conciertos y Eventos — Juan Pablo Montes" />
+        <h3 class="foto-title" data-i18n="cat_concerts">Conciertos y Eventos</h3>
+      </a>
+      <a class="foto foto--contain" href="#" data-gallery="people">
+        <img class="foto-img" src="web/people/Georgi/Georgi-Parque-42.jpg" alt="Personas — Juan Pablo Montes" />
+        <h3 class="foto-title" data-i18n="cat_people">Personas</h3>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER minimal -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-zonda">Juan Pablo Montes</span>
+        <span class="logo-media" data-i18n="role_subtitle">Realizador Audiovisual / Fotógrafo</span>
+      </div>
+      <p class="footer-copy">© 2026 · San Juan, Argentina</p>
+    </div>
+  </footer>
+
+  <!-- Galería de categoría (se llena dinámicamente desde data/<categoria>.json) -->
+  <div class="gallery" id="gallery" aria-hidden="true">
+    <div class="gallery__bar">
+      <h2 class="gallery__title" id="galleryTitle"></h2>
+      <button class="gallery__close" id="galleryClose" data-i18n-aria="gallery_close_aria" aria-label="Cerrar galería">&#10005;</button>
+    </div>
+    <div class="gallery__grid" id="galleryGrid"></div>
+  </div>
+
+  <script src="data/i18n.js"></script>
+  <script src="data/galleries.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/video-categorias.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

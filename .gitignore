@@ -1,0 +1,80 @@
+# ── Sistema / entorno local ──
+.DS_Store
+**/.DS_Store
+.claude/
+
+# ─────────────────────────────────────────────────────────────
+# ASSETS NO USADOS POR EL SITIO (no se suben a GitHub/Vercel)
+#
+# Estos archivos SIGUEN EN TU DISCO, solo que no se publican,
+# para que el sitio cargue liviano y no consuma tráfico de más.
+#
+# ⚠️  IMPORTANTE: si algún día agregás una de estas fotos a una
+#     galería en data/galleries.js (o un video en data/videos.js),
+#     BORRÁ SU LÍNEA DE ACÁ ABAJO. Si no, la foto se va a ver bien
+#     en tu compu pero va a aparecer rota en la web publicada.
+# ─────────────────────────────────────────────────────────────
+
+# Versiones viejas de video, ya reemplazadas en el sitio
+/avances/4x4.mp4
+/avances/Nielsen.mp4
+
+# Fotos de perfil sin usar / fuente sin usar
+/Perfil/Juan-1.jpg
+/Perfil/Juan-2.jpg
+/Perfil/Juan-3.jpg
+/Perfil/Juan-4.jpg
+/Perfil/perfil-1.jpg
+/arcadepix/
+
+# Fotos web optimizadas que hoy no están en ninguna galería
+/web/concerts/Coolum Beer-1.jpg
+/web/concerts/Coolum Beer-15.jpg
+/web/concerts/Coolum Beer-16.jpg
+/web/concerts/Coolum Beer-9.jpg
+/web/concerts/Juan-1.jpg
+/web/concerts/Karaka-11.jpg
+/web/concerts/Karaka-12.jpg
+/web/concerts/Karaka-16.jpg
+/web/concerts/Karaka-17.jpg
+/web/concerts/Karaka-21.jpg
+/web/concerts/Karaka-22.jpg
+/web/concerts/Karaka-25.jpg
+/web/concerts/Karaka-26.jpg
+/web/concerts/Karaka-27.jpg
+/web/concerts/Karaka-28.jpg
+/web/concerts/Karaka-29.jpg
+/web/concerts/Karaka-34.jpg
+/web/concerts/Karaka-35.jpg
+/web/concerts/Karaka-51.jpg
+/web/concerts/Karaka-57.jpg
+/web/concerts/Karaka-59.jpg
+/web/concerts/Karaka-60.jpg
+/web/concerts/Karaka-63.jpg
+/web/concerts/Karaka-67.jpg
+/web/concerts/Karaka-68.jpg
+/web/concerts/Karaka-8.jpg
+/web/concerts/Portfolio-13.jpg
+/web/concerts/Portfolio-16.jpg
+/web/concerts/Portfolio-17.jpg
+/web/concerts/Portfolio-18.jpg
+/web/concerts/Portfolio-5.jpg
+/web/concerts/Portfolio-9.jpg
+/web/concerts/SRJUAN-12.jpg
+/web/concerts/SRJUAN-14.jpg
+/web/concerts/SRJUAN-16.jpg
+/web/concerts/SRJUAN-20.jpg
+/web/concerts/SRJUAN-29.jpg
+/web/concerts/SRJUAN-30.jpg
+/web/concerts/SRJUAN-31.jpg
+/web/people/Georgi/Georgi-Parque-18.jpg
+/web/people/Georgi/Georgi-Parque-25.jpg
+/web/people/Georgi/Georgi-Parque-44.jpg
+/web/people/Georgi/Georgi-Parque-5.jpg
+/web/people/Georgi/Georgi-Parque-71.jpg
+/web/people/TWW/TWW-47.jpg
+/web/people/TWW/TWW-49.jpg
+/web/people/others/Portfolio-16.jpg
+/web/people/others/Portfolio-17.jpg
+/web/performers/DC-4-121225-47.jpg
+/web/performers/Debris-27.jpg
