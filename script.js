@@ -159,6 +159,34 @@ applyStaticI18n();
     } catch (e) {}
   }
 
+  // ── Desbloqueo del audio ────────────────────────────
+  // Los navegadores solo permiten reproducir CON SONIDO si el visitante
+  // interactuó antes con la página. Scrollear con la rueda NO cuenta como
+  // interacción, y por eso el showreel disparado por scroll arrancaba mudo.
+  // Solución: ante el PRIMER gesto real (click, tap o tecla) en cualquier
+  // parte de la página, se "desbloquea" el video reproduciéndolo a volumen
+  // 0 y pausándolo al instante. Desde ahí el navegador ya lo considera
+  // habilitado, y el showreel puede arrancar con audio aunque lo dispare
+  // el scroll.
+  let audioUnlocked = false;
+  function unlockAudio() {
+    if (audioUnlocked || !video || triggered) return;
+    const prevVol = video.volume;
+    video.volume = 0;
+    video.muted  = false;
+    const p = video.play();
+    if (p && p.then) {
+      p.then(() => {
+        // Si el showreel ya arrancó mientras tanto, no lo cortamos
+        if (!triggered) { video.pause(); video.currentTime = 0; }
+        video.volume = prevVol;
+        audioUnlocked = true;
+      }).catch(() => { video.volume = prevVol; });
+    }
+  }
+  ['pointerdown', 'touchend', 'keydown'].forEach((ev) =>
+    window.addEventListener(ev, unlockAudio, { once: true, passive: true }));
+
   // ── Reproducir el showreel con audio; fallback a muteado ──
   function playShowreel() {
     if (!video) return;
@@ -167,32 +195,44 @@ applyStaticI18n();
     hero.classList.add('showreel-playing'); // muestra el OSD VHS y permite salir
     showSkipHint();                          // aviso inferior unos segundos
     video.muted = false;
+    video.volume = 1;
     const p = video.play();
     if (p && p.catch) {
       p.catch(() => {
-        // El navegador bloqueó el audio (p.ej. trigger por scroll):
-        // reproducir muteado y ofrecer activar sonido con un click.
+        // El navegador bloqueó el audio (visitante que solo scrolleó, sin
+        // ningún gesto previo): reproducir muteado y ofrecer activarlo.
         video.muted = true;
         video.play().catch(() => {});
-        showUnmuteHint();
+        updateSoundBtn();
       });
     }
+    showSoundBtn();
   }
 
-  // ── Botón flotante para activar sonido si fue bloqueado ──
-  let unmuteBtn = null;
-  function showUnmuteHint() {
-    if (unmuteBtn) return;
-    unmuteBtn = document.createElement('button');
-    unmuteBtn.className = 'unmute-btn';
-    unmuteBtn.innerHTML = '🔊 Activar sonido';
-    unmuteBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (video) { video.muted = false; video.play().catch(() => {}); }
-      unmuteBtn.remove();
-      unmuteBtn = null;
-    });
-    hero.appendChild(unmuteBtn);
+  // ── Botón de sonido: siempre visible mientras corre el showreel ──
+  // Refleja el estado actual y permite silenciar o activar a voluntad.
+  let soundBtn = null;
+  function updateSoundBtn() {
+    if (!soundBtn) return;
+    soundBtn.innerHTML = (video && video.muted) ? '🔇 Activar sonido' : '🔊 Silenciar';
+  }
+  function showSoundBtn() {
+    if (!soundBtn) {
+      soundBtn = document.createElement('button');
+      soundBtn.className = 'unmute-btn';
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();   // que no cierre el showreel al tocarlo
+        if (!video) return;
+        video.muted = !video.muted;
+        if (!video.muted) { video.volume = 1; video.play().catch(() => {}); }
+        updateSoundBtn();
+      });
+      hero.appendChild(soundBtn);
+    }
+    updateSoundBtn();
+  }
+  function hideSoundBtn() {
+    if (soundBtn) { soundBtn.remove(); soundBtn = null; }
   }
 
   // ── Lock / unlock del scroll de la página ──
@@ -221,7 +261,7 @@ applyStaticI18n();
       if (video) video.currentTime = 0;
       // Restaurar placeholder para la próxima reproducción
       if (placeholder) placeholder.style.display = 'flex';
-      if (unmuteBtn) { unmuteBtn.remove(); unmuteBtn = null; }
+      hideSoundBtn();
 
       // Resetear logo con animación de retorno
       logo.style.animation = 'none';
